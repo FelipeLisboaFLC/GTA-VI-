@@ -30,4 +30,14 @@ public class GTAVIController {
       return "Deletado com sucesso!";
    }
 
+   @PutMapping ("/{id}")
+   public GTAVI alterar(@PathVariable int id, @RequestBody GTAVI g){
+      GTAVI gta = repository.getReferenceById(id);
+      gta.setPersonagem(g.getPersonagem());
+      gta.setArma(g.getArma());
+      gta.setMissao(g.getMissao());
+      gta.setVeiculo(g.getVeiculo());
+      return gta;
+   }
+
 }
